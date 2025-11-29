@@ -1,11 +1,34 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { ProblemInput } from "@/components/ProblemInput";
+import { SolutionDisplay } from "@/components/SolutionDisplay";
 
 const Index = () => {
+  const [currentProblem, setCurrentProblem] = useState<string | null>(null);
+
+  const handleSolve = (problem: string) => {
+    setCurrentProblem(problem);
+  };
+
+  const handleBack = () => {
+    setCurrentProblem(null);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="min-h-screen bg-background p-6">
+      <div className="absolute inset-0 bg-grid-pattern opacity-[0.02] pointer-events-none" 
+           style={{
+             backgroundImage: `linear-gradient(hsl(var(--grid-pattern)) 1px, transparent 1px),
+                               linear-gradient(90deg, hsl(var(--grid-pattern)) 1px, transparent 1px)`,
+             backgroundSize: '20px 20px'
+           }} 
+      />
+      
+      <div className="relative z-10 py-12">
+        {!currentProblem ? (
+          <ProblemInput onSolve={handleSolve} />
+        ) : (
+          <SolutionDisplay problem={currentProblem} onBack={handleBack} />
+        )}
       </div>
     </div>
   );
