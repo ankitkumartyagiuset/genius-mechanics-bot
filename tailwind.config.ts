@@ -57,6 +57,11 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        "grid-pattern": "hsl(var(--grid-pattern))",
+        "code-bg": "hsl(var(--code-bg))",
+        "code-text": "hsl(var(--code-text))",
+        "equation-bg": "hsl(var(--equation-bg))",
+        "step-marker": "hsl(var(--step-marker))",
       },
       borderRadius: {
         lg: "var(--radius)",
