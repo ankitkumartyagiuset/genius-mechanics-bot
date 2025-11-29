@@ -4,13 +4,16 @@ import { SolutionDisplay } from "@/components/SolutionDisplay";
 
 const Index = () => {
   const [currentProblem, setCurrentProblem] = useState<string | null>(null);
+  const [currentSolution, setCurrentSolution] = useState<string | null>(null);
 
-  const handleSolve = (problem: string) => {
+  const handleSolve = (problem: string, solution: string) => {
     setCurrentProblem(problem);
+    setCurrentSolution(solution);
   };
 
   const handleBack = () => {
     setCurrentProblem(null);
+    setCurrentSolution(null);
   };
 
   return (
@@ -27,7 +30,11 @@ const Index = () => {
         {!currentProblem ? (
           <ProblemInput onSolve={handleSolve} />
         ) : (
-          <SolutionDisplay problem={currentProblem} onBack={handleBack} />
+          <SolutionDisplay 
+            problem={currentProblem} 
+            solution={currentSolution || ''}
+            onBack={handleBack} 
+          />
         )}
       </div>
     </div>
