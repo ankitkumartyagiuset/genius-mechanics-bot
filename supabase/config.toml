@@ -1,0 +1,4 @@
+project_id = "aamslblqgstseuiopket"
+
+[functions.solve-problem]
+verify_jwt = false

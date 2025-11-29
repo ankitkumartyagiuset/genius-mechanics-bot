@@ -3,20 +3,53 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { Calculator, Sparkles } from "lucide-react";
+import { Calculator, Sparkles, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 interface ProblemInputProps {
-  onSolve: (problem: string) => void;
+  onSolve: (problem: string, solution: string) => void;
 }
 
 const EXAMPLE_PROBLEM = `A simply supported beam of length 2 m carries a uniformly distributed load of 5 kN/m. Calculate the maximum bending moment and draw the shear force and bending moment diagrams.`;
 
 export function ProblemInput({ onSolve }: ProblemInputProps) {
   const [problem, setProblem] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
 
-  const handleSolve = () => {
-    if (problem.trim()) {
-      onSolve(problem);
+  const handleSolve = async () => {
+    if (!problem.trim()) return;
+
+    setIsLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('solve-problem', {
+        body: { problem: problem.trim() }
+      });
+
+      if (error) throw error;
+
+      if (data?.error) {
+        toast({
+          title: "Error",
+          description: data.error,
+          variant: "destructive",
+        });
+        return;
+      }
+
+      if (data?.solution) {
+        onSolve(problem, data.solution);
+      }
+    } catch (error) {
+      console.error('Error solving problem:', error);
+      toast({
+        title: "Error",
+        description: "Failed to solve the problem. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -65,17 +98,27 @@ export function ProblemInput({ onSolve }: ProblemInputProps) {
           <div className="flex gap-3">
             <Button
               onClick={handleSolve}
-              disabled={!problem.trim()}
+              disabled={!problem.trim() || isLoading}
               className="flex-1 bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity"
               size="lg"
             >
-              <Sparkles className="w-4 h-4 mr-2" />
-              Solve Problem
+              {isLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Solving...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  Solve Problem
+                </>
+              )}
             </Button>
             <Button
               onClick={loadExample}
               variant="outline"
               size="lg"
+              disabled={isLoading}
             >
               Load Example
             </Button>
