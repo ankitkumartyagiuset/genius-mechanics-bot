@@ -21,9 +21,9 @@ serve(async (req) => {
       );
     }
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY is not configured');
+    const OPENAI_API_KEY = Deno.env.get('OPENAI_API_KEY');
+    if (!OPENAI_API_KEY) {
+      throw new Error('OPENAI_API_KEY is not configured');
     }
 
     const systemPrompt = `You are an expert engineering, mathematics, and physics problem solver. 
@@ -56,16 +56,16 @@ Return your solution as a JSON object with this structure:
   ]
 }`;
 
-    console.log('Calling Lovable AI with problem:', problem.substring(0, 100));
+    console.log('Calling OpenAI with problem:', problem.substring(0, 100));
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+        'Authorization': `Bearer ${OPENAI_API_KEY}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        model: 'gpt-4o',
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: problem }
@@ -93,7 +93,7 @@ Return your solution as a JSON object with this structure:
     }
 
     const data = await response.json();
-    console.log('Received response from AI');
+    console.log('Received response from OpenAI');
     
     const solution = data.choices[0].message.content;
 

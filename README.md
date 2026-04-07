@@ -1,73 +1,45 @@
-# Welcome to your Lovable project
+# Genius Mechanics Bot
 
-## Project info
+An advanced engineering, mathematics and physics problem solver that provides step-by-step solutions with LaTeX equations and code verification.
 
-**URL**: https://lovable.dev/projects/7e92e167-4ffe-4fd5-a965-04493e6973d4
+🌐 **Live Site**: https://ankitkumartyagiuset.github.io/genius-mechanics-bot/
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- **8-Step Solution Methodology** — Problem restatement, assumptions, theory, step-by-step solution, diagrams, final answer, code verification, and sanity check
+- **LaTeX Equations** — Beautifully rendered mathematical formulas
+- **Code Verification** — Python snippets to verify calculations
+- **Responsive UI** — Works on desktop and mobile
 
-**Use Lovable**
+## Tech Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/7e92e167-4ffe-4fd5-a965-04493e6973d4) and start prompting.
+- [Vite](https://vitejs.dev/) + [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)
+- [Supabase](https://supabase.com/) (Edge Functions)
+- [OpenAI API](https://platform.openai.com/)
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Getting Started
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Install dependencies
+npm install
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start the development server
 npm run dev
+
+# Build for production
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+## Deployment
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+This project is automatically deployed to **GitHub Pages** on every push to `main`.
 
-**Use GitHub Codespaces**
+The live site is available at:
+```
+https://ankitkumartyagiuset.github.io/genius-mechanics-bot/
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Configuration
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/7e92e167-4ffe-4fd5-a965-04493e6973d4) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+The Supabase Edge Function (`supabase/functions/solve-problem/index.ts`) requires an `OPENAI_API_KEY` secret to be set in your Supabase project's Edge Function secrets.
